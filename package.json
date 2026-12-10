@@ -1,0 +1,40 @@
+{
+    "name":  "steven-perez-portfolio",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=24"
+                },
+    "scripts":  {
+                    "build":  "next build",
+                    "start":  "next start",
+                    "dev":  "next dev --port 3000",
+                    "preview":  "next start --port 3001",
+                    "typecheck":  "next typegen && tsc --noEmit",
+                    "test":  "node --test test/*.test.ts"
+                },
+    "dependencies":  {
+                         "@hookform/resolvers":  "^7.0.12",
+                         "@mdx-js/loader":  "^3.1.1",
+                         "@mdx-js/react":  "^3.1.1",
+                         "@next/mdx":  "^16.5.1",
+                         "framer-motion":  "^15.0.2",
+                         "lucide-react":  "^1.89.0",
+                         "next":  "^16.5.1",
+                         "react":  "^19.3.1",
+                         "react-dom":  "^19.3.1",
+                         "react-hook-form":  "^7.93.0",
+                         "zod":  "^4.6.7"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/postcss":  "^4.3.5",
+                            "@types/mdx":  "^2.0.14",
+                            "@types/node":  "^26.6.11",
+                            "@types/react":  "^19.3.3",
+                            "@types/react-dom":  "^19.3.0",
+                            "postcss":  "^8.5.34",
+                            "tailwindcss":  "^4.3.5",
+                            "typescript":  "^5.9.3"
+                        }
+}

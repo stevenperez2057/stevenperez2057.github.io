@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "./portfolio.css";
+
+@layer base {
+  main { min-width: 0; }
+}
+.photo-credit { margin-top: .55rem; font-size: .83rem; color: var(--muted); }
+.field-error { color: #9b231e; display: block; font-size: .82rem; margin-top: .3rem; }
+.inquiry-alert { margin-top: 1rem; }
+.project-reference { margin-bottom: .9rem; }
