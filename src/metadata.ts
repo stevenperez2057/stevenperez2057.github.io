@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { site } from './site.ts';
 
-export const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
+export const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin
+  : process.env.NODE_ENV === 'production' ? 'https://stevenperez2057.github.io' : '';
 export const homeSummary = 'Independent embedded systems, firmware and electronics engineering for businesses and product developers.';
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {

@@ -1,4 +1,5 @@
 dist/
+out/
 .next/
 .env*
 !.env.example

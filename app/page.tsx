@@ -12,8 +12,7 @@ import { homeSummary, pageMetadata } from '../src/metadata';
 
 export const metadata = pageMetadata('Home',homeSummary,'/');
 
-export default async function Home({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  const query = await searchParams;
+export default function Home() {
   return <>
     <section id="home" className="hero" tabIndex={-1}>
       <HeroPresentation projects={projects}><div className="hero-copy">
@@ -50,6 +49,6 @@ export default async function Home({searchParams}:{searchParams:Promise<Record<s
         <details><summary className="card-link">Read article<span className="sr-only">: {article.title}</span></summary><div className="lab-article">{article.sections.map(([heading,body])=><section key={heading}><h4>{heading}</h4><p>{body}</p></section>)}</div></details>
       </article>)}</div>
     </div></section>
-    <ContactSection query={query} />
+    <ContactSection />
   </>;
 }

@@ -1,19 +1,17 @@
 # Steven Perez Engineering Portfolio
 
-A scrolling homepage and engineering project directory for Steven Perez, independent Embedded Systems & Firmware Engineer. It uses Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Lucide, MDX, Zod and React Hook Form.
+A static engineering portfolio built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Lucide, and MDX. The homepage TV, service tabs, project directory, and case studies run from the exported site.
 
 ## Local development
 
-Requires Node.js 24 or newer. From the repository root:
+Use Node.js 24.x. From the repository root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 for development with Fast Refresh. In PowerShell environments that block the npm script shim, use `npm.cmd`. Run `npm test` to check inquiry validation and the mocked Resend and Turnstile integrations. Use `npm run build` followed by `npm run preview` to preview the production build at http://localhost:3001/. The production preview serves the last build.
-
-Run these checks before sharing a preview or publishing.
+Open http://localhost:3000 for Fast Refresh. In PowerShell, use `npm.cmd` if the npm script shim is blocked. To verify the release:
 
 ```sh
 npm run typecheck
@@ -22,36 +20,19 @@ npm run build
 npm run preview
 ```
 
-The project directory is at `/projects`, with case studies at `/projects/<slug>` and the original concept URLs preserved. Former service, about, contact, process and lab URLs redirect to their homepage sections. The privacy policy is at `/privacy`.
+The preview serves `out/` at http://localhost:3001/. The build exports the homepage, `/projects/`, every project detail page, and `/privacy/` as HTML. Known legacy service, about, contact, process, and lab URLs have static redirect pages.
 
-## Deployment
+## GitHub Pages deployment
 
-### GitHub and Vercel setup
+The existing [GitHub repository](https://github.com/stevenperez2057/stevenperez2057.github.io) is a user site, so the base path is empty. [Open the public portfolio](https://stevenperez2057.github.io/).
 
-The repository at [stevenperez2057/stevenperez2057.github.io](https://github.com/stevenperez2057/stevenperez2057.github.io) supplies the source for the Vercel deployment. Use the URL assigned to the Vercel project for the running portfolio. GitHub Pages is a separate static host. Its current branch-root publishing setting can render this README, while Vercel runs the App Router homepage, image optimizer, and inquiry endpoint.
+1. In the repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. This replaces the branch-root publishing source.
+2. Push a verified release to `main` or manually run **Deploy portfolio to GitHub Pages** from the Actions tab with `main` selected. The workflow installs Node.js 24, runs `npm ci`, builds the app, and publishes only `out/`.
+3. Check the Actions deployment result and open the public URL. The homepage, project pages, images, and TV should match the local export.
 
-1. Confirm the GitHub owner and the current Vercel project and production domain before publishing. Check `git remote -v`. If no GitHub repository exists for this portfolio, create an empty **private** repository named `steven-perez-portfolio` under the approved owner. Add its verified HTTPS clone URL with `git remote add origin <verified-clone-url>`. If a repository already exists, fetch and inspect its history and default branch before integrating local commits.
-2. Authenticate as the approved GitHub account with `gh auth login --hostname github.com --web --git-protocol https` and run `gh auth setup-git`. Review `git status --short` and the staged filenames and diff before pushing the approved initial commit with `git push -u origin main`.
-3. For an existing public site, open its current Vercel project and connect the approved GitHub repository in **Settings → Git**. Keep its existing production domain. For a first deployment, import the approved repository into the confirmed Vercel team. Authorize the Vercel GitHub App for that repository.
-4. Use the **Next.js** framework preset, the repository root (`.`), Node.js **24.x**, and the default build settings. The framework is declared in `vercel.json`, and the Node major is pinned in `package.json`. Leave the output directory override blank so Vercel deploys the Next.js runtime.
-5. Set **Production → Branch Tracking** to `main` and configure the variables below before approving a production deployment. Feature branches create previews with their own environment configuration.
-6. Verify the production domain, sitemap, project routes, image loads, and TV playback. Submit a real inquiry and confirm receipt once the production mail settings are configured.
+GitHub Pages serves static files. Project inquiries open the visitor’s email app using the public address from `src/site.ts`. The exported site uses no inquiry API or private environment variables. The earlier server routes are available in Git history. Optional `SITE_URL` overrides the build’s canonical origin and sitemap, which default to the existing Pages domain for production.
 
-For another Node host, run `npm ci`, `npm run build`, then `npm start`.
-
-| Variable | Purpose |
-| --- | --- |
-| `SITE_URL` | Existing public HTTPS origin, for canonical URLs, sitemap, sharing metadata and same-origin form validation. Set it for the Production build and runtime. Leave it unset on branch previews so they use preview indexing settings. |
-| `RESEND_API_KEY` | Server-only sending key. |
-| `INQUIRY_FROM` | Address on the verified Resend domain, such as `Steven Perez <inquiries@your-domain.example>`. |
-| `TURNSTILE_SITE_KEY` | Optional public site key for the deployed hostname. Configure both Turnstile variables together. |
-| `TURNSTILE_SECRET_KEY` | Optional server-only verification secret. |
-
-For local configuration, copy `.env.example` to `.env.local`. Inquiries go to `stevenperez2057@gmail.com`, with the visitor's address as the reply-to. Missing email configuration disables submission and displays the direct email option. The endpoint validates the request origin, body size, form fields, honeypot and optional Turnstile challenge. It applies in-memory limits per instance, using Vercel's trusted forwarding header on Vercel and a shared request bucket on other hosts. For multi-instance hosting, configure shared limits at ingress.
-
-Preview deployments can use the direct email fallback. To test live email from a preview, configure separate preview mail settings and a Turnstile hostname for that preview if enabled. Keep secrets in Vercel environment settings or an ignored local environment file.
-
-### Updating the live website
+### Updating the live site
 
 ```sh
 git switch main
@@ -61,7 +42,7 @@ npm ci
 npm run dev
 ```
 
-After editing, stop the local server if needed and verify the change.
+After editing:
 
 ```sh
 npm run typecheck
@@ -75,16 +56,10 @@ git push -u origin update/portfolio
 gh pr create --base main --fill
 ```
 
-Review the Vercel preview linked to the pull request. Merge after approval to deploy at the existing production URL.
+After review, merge into `main` to publish at the same URL. To roll back, revert the problematic commit and merge or push the revert to `main`. GitHub Actions publishes the reverted snapshot.
 
-For an immediate rollback, choose a known-good production deployment in Vercel and use **Instant Rollback**. To bring source history back into sync, use `git revert <commit-sha>` on a branch and submit the revert through the preview and approval workflow. The production branch keeps its history.
-
-- [Resend send email API](https://resend.com/docs/api-reference/emails/send-email)
-- [Cloudflare Turnstile validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
-- [Next.js deployment](https://nextjs.org/docs/app/getting-started/deploying)
-- [Vercel Git deployments](https://vercel.com/docs/git)
-- [Vercel environment settings](https://vercel.com/docs/environment-variables)
-- [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
+- [Next.js static export](https://nextjs.org/docs/app/guides/static-exports)
+- [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Content and project evidence
 
