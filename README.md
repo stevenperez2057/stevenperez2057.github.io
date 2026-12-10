@@ -28,10 +28,12 @@ The project directory is at `/projects`, with case studies at `/projects/<slug>`
 
 ### GitHub and Vercel setup
 
+The repository at [stevenperez2057/stevenperez2057.github.io](https://github.com/stevenperez2057/stevenperez2057.github.io) supplies the source for the Vercel deployment. Use the URL assigned to the Vercel project for the running portfolio. GitHub Pages is a separate static host. Its current branch-root publishing setting can render this README, while Vercel runs the App Router homepage, image optimizer, and inquiry endpoint.
+
 1. Confirm the GitHub owner and the current Vercel project and production domain before publishing. Check `git remote -v`. If no GitHub repository exists for this portfolio, create an empty **private** repository named `steven-perez-portfolio` under the approved owner. Add its verified HTTPS clone URL with `git remote add origin <verified-clone-url>`. If a repository already exists, fetch and inspect its history and default branch before integrating local commits.
 2. Authenticate as the approved GitHub account with `gh auth login --hostname github.com --web --git-protocol https` and run `gh auth setup-git`. Review `git status --short` and the staged filenames and diff before pushing the approved initial commit with `git push -u origin main`.
 3. For an existing public site, open its current Vercel project and connect the approved GitHub repository in **Settings → Git**. Keep its existing production domain. For a first deployment, import the approved repository into the confirmed Vercel team. Authorize the Vercel GitHub App for that repository.
-4. Use the **Next.js** framework preset, the repository root (`.`), Node.js **24.x**, and the default build settings. Vercel uses the lockfile and Next.js build script. Keep the Next.js runtime for inquiry routes and image optimization.
+4. Use the **Next.js** framework preset, the repository root (`.`), Node.js **24.x**, and the default build settings. The framework is declared in `vercel.json`, and the Node major is pinned in `package.json`. Leave the output directory override blank so Vercel deploys the Next.js runtime.
 5. Set **Production → Branch Tracking** to `main` and configure the variables below before approving a production deployment. Feature branches create previews with their own environment configuration.
 6. Verify the production domain, sitemap, project routes, image loads, and TV playback. Submit a real inquiry and confirm receipt once the production mail settings are configured.
 
