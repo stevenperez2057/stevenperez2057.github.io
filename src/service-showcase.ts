@@ -35,30 +35,23 @@ export const defaultFrameDuration = 4000;
 
 export function createServiceShowcase(projects: Project[], assetExists: (path: string) => boolean) {
   return services.map(service => {
-    const frames = projects.filter(project => project.enabled !== false && project.serviceId === service.slug)
-      .flatMap(project => {
-        const gallery = [project.coverImage, ...project.gallery].filter(image => assetExists(image.src));
-        const slides: NonNullable<Project['presentationFrames']> = project.presentationFrames
-          ?? gallery.map((image, index) => ({ id: String(index), image }));
-
-        return slides.flatMap((slide): ShowcaseFrame[] => {
-          const primary = assetExists(slide.image.src) ? slide.image : gallery[0];
-          if (!primary) return [];
-          const companion = gallery.find(image => image.src !== primary.src);
-          return [{
-            id: service.slug + ':' + project.slug + ':' + slide.id,
-            serviceId: service.slug,
-            projectId: project.slug,
-            title: slide.title ?? project.title,
-            description: slide.description ?? project.summary,
-            technologies: project.technologies,
-            layout: companion ? 'split-wide' : 'single',
-            images: companion ? [primary, companion] : [primary],
-            durationMs: slide.durationMs && slide.durationMs > 0 ? slide.durationMs : defaultFrameDuration,
-            caseStudyUrl: '/projects/' + project.slug,
-          }];
-        });
-      });
+    const frames: (ShowcaseFrame & { order: number })[] = projects.filter(project => project.enabled !== false && project.serviceId === service.slug)
+      .flatMap(project => (project.presentationFrames ?? []).flatMap(slide => {
+        if (slide.homepageOrder === undefined || !assetExists(slide.image.src)) return [];
+        return [{
+          order: slide.homepageOrder,
+          id: service.slug + ':' + project.slug + ':' + slide.id,
+          serviceId: service.slug,
+          projectId: project.slug,
+          title: slide.title ?? project.title,
+          description: slide.description ?? project.summary,
+          technologies: project.technologies,
+          layout: 'single' as const,
+          images: [slide.image],
+          durationMs: slide.durationMs && slide.durationMs > 0 ? slide.durationMs : defaultFrameDuration,
+          caseStudyUrl: '/projects/' + project.slug,
+        }];
+      })).sort((first, second) => first.order - second.order);
     return {
       id: service.slug, label: service.category, title: service.title, description: service.summary,
       accent: accents[service.slug] ?? '#8ad6ff', frames,

@@ -80,7 +80,7 @@ function ShowcaseSlide({ frame, service, running, reducedMotion, onMediaError }:
         : visibleImages.map((image, index) => <figure key={image.src} className="project-showcase-image">
           <Image src={image.src} alt={image.alt} fill
             sizes={visibleImages.length === 1 ? imageSizes : frame.layout === 'split-wide' ? wideSplitImageSizes[index] : '33vw'}
-            loading="eager" style={{ objectPosition: image.position }} onError={() => reportError(image.src)} />
+            loading="eager" style={{ objectFit: image.fit, objectPosition: image.position }} onError={() => reportError(image.src)} />
           <figcaption>
             <strong>{image.classification}</strong>
             {image.credit && <span>{image.credit}</span>}

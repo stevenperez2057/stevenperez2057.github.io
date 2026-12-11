@@ -6,12 +6,12 @@ import type { Project } from '../src/projects';
 import { caseStudyHashPrefix } from '../src/project-presentation';
 import { services } from '../src/services';
 
+const pageSize = 12;
+
 export function ProjectFilters({ projects, legacySlugs }: { projects: Project[]; legacySlugs?: string[] }) {
   const [category, setCategory] = useState('');
-  const [status, setStatus] = useState('');
-  const statuses = [...new Set(projects.map(project => project.implementationStatus ?? project.status))];
-  const filtered = projects.filter(project =>
-    (!category || project.serviceId === category) && (!status || (project.implementationStatus ?? project.status) === status));
+  const [visible, setVisible] = useState(pageSize);
+  const filtered = category ? projects.filter(project => project.serviceId === category) : projects;
 
   useEffect(() => {
     if (!legacySlugs) return;
@@ -26,18 +26,19 @@ export function ProjectFilters({ projects, legacySlugs }: { projects: Project[];
   }, [legacySlugs]);
 
   return <>
-    <form className="filters" onSubmit={event => event.preventDefault()} onReset={() => { setCategory(''); setStatus(''); }}>
-      <label>Category<select name="category" value={category} onChange={event => setCategory(event.target.value)}>
+    <form className="filters" onSubmit={event => event.preventDefault()} onReset={() => { setCategory(''); setVisible(pageSize); }}>
+      <label>Category<select name="category" value={category} onChange={event => { setCategory(event.target.value); setVisible(pageSize); }}>
         <option value="">All Projects</option>
         {services.map(({ slug, category: label }) => <option key={slug} value={slug}>{label}</option>)}
       </select></label>
-      <label>Status<select name="status" value={status} onChange={event => setStatus(event.target.value)}>
-        <option value="">All statuses</option>
-        {statuses.map(value => <option key={value}>{value}</option>)}
-      </select></label>
       <button className="button button-secondary" type="reset">Clear filters</button>
-      <p aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'}</p>
+      <p aria-live="polite">{category
+        ? filtered.length + ' of ' + projects.length + ' projects'
+        : projects.length + (projects.length === 1 ? ' project' : ' projects')}</p>
     </form>
-    {filtered.length ? <ProjectGrid projects={filtered} /> : <p>No projects match these filters.</p>}
+    {filtered.length ? <ProjectGrid projects={filtered.slice(0, visible)} /> : <p>No projects match these filters.</p>}
+    {visible < filtered.length && <div className="actions">
+      <button className="button button-secondary" type="button" onClick={() => setVisible(count => count + pageSize)}>Load more projects</button>
+    </div>}
   </>;
 }

@@ -7,6 +7,7 @@ export interface ProjectSource {
   license: string;
   files: string[];
   documentation?: string;
+  branch?: string;
   note?: string;
 }
 
@@ -15,6 +16,13 @@ export interface ProjectImage {
   alt: string;
   classification: 'Real project evidence' | 'Illustrative technical imagery' | 'AI-generated concept imagery' | 'Reference material';
   credit?: string;
+  fit?: 'contain' | 'cover';
+  position?: string;
+  caption?: string;
+  category?: string;
+  sourceUrl?: string;
+  license?: string;
+  fullResolution?: string;
 }
 
 export type PresentationPhase = 'overview' | 'design' | 'architecture' | 'testing' | 'results';
@@ -22,19 +30,20 @@ export type PresentationPhase = 'overview' | 'design' | 'architecture' | 'testin
 export interface Project {
   id?: string;
   serviceId?: string;
-  order?: number;
+  displayOrder?: number;
   enabled?: boolean;
-  implementationStatus?: 'Reference project' | 'Reproduction in progress' | 'Reproduced' | 'Customized' | 'Validated';
+  implementationStatus?: string;
   sources?: ProjectSource[];
   modifications?: string[];
   components?: string[];
   features?: string[];
-  presentationFrames?: { id: string; title?: string; description?: string; image: ProjectImage; durationMs?: number }[];
+  presentationFrames?: { id: string; title?: string; description?: string; image: ProjectImage; durationMs?: number; layout?: 'single' | 'split-wide'; homepageOrder?: number }[];
   slug: string;
   title: string;
   category: string;
   summary: string;
   description: string;
+  objective?: string;
   status: 'Completed' | 'Prototype' | 'Concept' | 'In Progress';
   featured: boolean;
   coverImage: ProjectImage;
@@ -43,10 +52,10 @@ export interface Project {
   requirements: string[];
   hardwareArchitecture: string;
   firmwareArchitecture: string;
-  challenges: string;
+  challenges?: string;
   implementation: string;
   testing: string;
-  results: string;
+  results?: string;
   deliverables: string[];
   gallery: ProjectImage[];
   presentationMedia?: Partial<Record<PresentationPhase, ProjectImage>>;
@@ -62,13 +71,19 @@ export interface Project {
 }
 
 type Concept = Omit<Project, 'status' | 'featured' | 'coverImage' | 'results' | 'gallery' | 'evidenceLevel'>;
-function concept(input: Concept, alt: string): Project {
+function concept(input: Concept, image: string, caption: string): Project {
   return {
     ...input,
     status: 'Concept',
     evidenceLevel: 'Illustrative concept',
     featured: true,
-    coverImage: { src: '/images/projects/' + input.slug + '/ai-concept/cover.jpg', alt, classification: 'AI-generated concept imagery' },
+    coverImage: {
+      src: '/images/projects/' + input.slug + '/' + image,
+      alt: caption,
+      caption,
+      classification: 'Illustrative technical imagery',
+      fit: 'contain',
+    },
     results: 'This entry describes a proposed system. Implementation and validation results have yet to be supplied.',
     gallery: [],
   };
@@ -90,7 +105,7 @@ export const conceptProjects = [
     deliverables:['Topic and payload specification','Device bring-up notes','Connectivity test plan'],
     architecture:['Environmental sensor','ESP32 node','MQTT broker','Monitoring service'],
     relatedProjects:['custom-embedded-controller','portable-power-management-system'],
-  }, 'AI-generated rendering of an ESP32 board and environmental sensor'),
+  }, 'dashboard-concept.png', 'Illustrative dashboard with example telemetry values'),
   concept({
     slug:'custom-embedded-controller', title:'Custom Embedded Controller', category:'Embedded Systems', additionalCategories:['Firmware'],
     summary:'Outline a dedicated controller for predictable sensing and actuator behavior.',
@@ -106,7 +121,7 @@ export const conceptProjects = [
     deliverables:['I/O map','State transition table','Firmware build and bench test plan'],
     architecture:['Field inputs','Input conditioning','Microcontroller','Output drivers'],
     relatedProjects:['pcb-electronics-development','industrial-automation-system'],
-  }, 'AI-generated rendering of a controller board with terminal connectors'),
+  }, 'firmware-editor.png', 'Illustrative embedded C scaffold for the proposed controller'),
   concept({
     slug:'pcb-electronics-development', title:'PCB & Electronics Development', category:'PCB & Electronics',
     summary:'Plan a custom board that consolidates prototype wiring into documented interfaces.',
@@ -122,7 +137,7 @@ export const conceptProjects = [
     deliverables:['Schematic and board layout','Bill of materials','Fabrication package and bring-up checklist'],
     architecture:['Power entry','Regulation','Controller and interfaces','Test access'],
     relatedProjects:['custom-embedded-controller','portable-power-management-system'],
-  }, 'AI-generated close-up of a printed circuit board'),
+  }, 'routing-concept.png', 'Illustrative signal routing and test-point placement'),
   concept({
     slug:'industrial-automation-system', title:'Industrial Automation System', category:'Industrial Automation',
     summary:'Define a PLC sequence with observable machine states and actionable diagnostics.',
@@ -138,7 +153,7 @@ export const conceptProjects = [
     deliverables:['I/O list and sequence chart','Control program outline','Functional test matrix'],
     architecture:['Field sensors','PLC inputs','Sequence logic','Outputs and status'],
     relatedProjects:['custom-embedded-controller'],
-  }, 'AI-generated rendering of DIN-rail automation controls'),
+  }, 'plc-sequence-concept.png', 'Illustrative PLC ladder sequence and operator states'),
   concept({
     slug:'portable-power-management-system', title:'Portable Power Management System', category:'Power Electronics',
     summary:'Explore a battery and DC distribution architecture for a portable electronic device.',
@@ -154,10 +169,10 @@ export const conceptProjects = [
     deliverables:['Power block diagram','Load budget','Integration and validation plan'],
     architecture:['Battery and charger','Protection','DC regulation','Device loads'],
     relatedProjects:['pcb-electronics-development','intelligent-iot-monitoring-system'],
-  }, 'AI-generated rendering of a portable battery and DC power board'),
+  }, 'power-transition-concept.png', 'Illustrative power path and example voltage response'),
 ];
 
 export const projects = practicalProjects.filter(project => project.enabled !== false)
-  .sort((first, second) => (first.order ?? 0) - (second.order ?? 0));
+  .sort((first, second) => (first.displayOrder ?? Infinity) - (second.displayOrder ?? Infinity));
 
 export const allProjects = [...projects, ...conceptProjects];

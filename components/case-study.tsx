@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { ButtonLink, DetailList } from './shared';
 import { Tags } from './project-cards';
 import { ProjectPicture } from './project-picture';
+import { ProjectGallery } from './project-gallery';
 import type { Project } from '../src/projects';
 import IoT from '../content/projects/intelligent-iot-monitoring-system.mdx';
 import Controller from '../content/projects/custom-embedded-controller.mdx';
@@ -18,10 +19,15 @@ const notes: Record<string,ComponentType> = {
 };
 export function CaseStudy({project}:{project:Project}) {
   const ImplementationNotes = notes[project.slug];
-  return <div className="case-grid case-content">
+  return <>
+    <div className="case-cover">
+      <ProjectPicture image={project.coverImage} details linkFullResolution />
+      {project.github && <div className="actions"><ButtonLink href={project.github}>View GitHub Repository</ButtonLink></div>}
+    </div>
+    <div className="case-grid case-content">
       <article className="prose">
         <h3>Project overview</h3><p>{project.description}</p>
-        <h3>Engineering objective</h3><p>{project.summary}</p>
+        <h3>Engineering objective</h3><p>{project.objective ?? project.summary}</p>
         <h3>Scope and responsibilities</h3><DetailList items={project.responsibilities} />
         <h3>Technical specifications</h3>
         {!project.features && <DetailList items={project.requirements} />}
@@ -33,26 +39,36 @@ export function CaseStudy({project}:{project:Project}) {
         {project.features?.length ? <><h3>Key functionality</h3><DetailList items={project.features} /></> : null}
         <h3>Implementation details</h3><p>{project.implementation}</p>
         {ImplementationNotes && <div className="mt-4"><ImplementationNotes /></div>}
-        <h3>Engineering challenges</h3><p>{project.challenges}</p>
+        {project.challenges && <><h3>Engineering challenges</h3><p>{project.challenges}</p></>}
+        {project.gallery.length > 0 && <>
+          <h3>Engineering image gallery</h3>
+          <ProjectGallery images={project.gallery} />
+        </>}
         <h3>Testing and validation</h3><p>{project.testing}</p>
-        <h3>Results</h3><p>{project.results}</p>
+        {project.results && <><h3>Results</h3><p>{project.results}</p></>}
         <h3>Deliverables</h3><DetailList items={project.deliverables} />
-        {project.gallery.length > 0 && <><h3>Engineering artifacts</h3><div className="card-grid">{project.gallery.map(image=><ProjectPicture key={image.src} image={image} />)}</div></>}
         {project.sources?.length ? <><h3>Original sources and attribution</h3>{project.sources.map(source => <div className="project-source" key={source.name}>
           <p><strong>{source.name}</strong> · {source.author}</p>
           <p>License: {source.license}</p>
           {source.note && <p>{source.note}</p>}
-          <p>Source files: {source.files.map((file, index) => <span key={file}>{index > 0 && ', '}<code>{file}</code></span>)}</p>
+          <ul className="detail-list" aria-label="Source files">{source.files.map(file => {
+            const parts = file.split('/').map(encodeURIComponent).join('/');
+            const href = project.github && source.branch
+              ? project.github + (file.endsWith('/') ? '/tree/' : '/blob/') + source.branch + '/' + parts.replace(/\/$/, '')
+              : undefined;
+            return <li key={file}>{href ? <a href={href}><code>{file}</code></a> : <code>{file}</code>}</li>;
+          })}</ul>
           <div className="actions">{source.url && <ButtonLink href={source.url} secondary>Original repository</ButtonLink>}
             {source.documentation && <a href={source.documentation}>Reference documentation</a>}</div>
         </div>)}</> : null}
         {project.modifications && <><h3>Verified modifications and contributions</h3>
-          {project.modifications.length ? <DetailList items={project.modifications} /> : <p>No independent implementation changes have been verified. This entry documents source review and the proposed validation scope.</p>}
+          {project.modifications.length ? <DetailList items={project.modifications} /> : <p>Independent implementation changes are unverified.</p>}
         </>}
-        {(!project.sources?.length && project.github || project.snippets?.length) ? <><h3>Engineering code</h3>{project.snippets?.map(({language,code})=><div key={code}><p className="eyebrow">{language}</p><pre><code>{code}</code></pre></div>)}{!project.sources?.length && project.github && <ButtonLink href={project.github} secondary>View repository</ButtonLink>}</> : null}
-        {project.documents?.length ? <><h3>Technical documents</h3><ul className="detail-list">{project.documents.map(doc=><li key={doc.href}><a href={doc.href} download>{doc.title}</a></li>)}</ul></> : null}
+        {project.snippets?.length ? <><h3>Engineering code</h3>{project.snippets.map(({language,code})=><div key={code}><p className="eyebrow">{language}</p><pre><code>{code}</code></pre></div>)}</> : null}
+        {project.documents?.length ? <><h3>Documents and demonstrations</h3><ul className="detail-list">{project.documents.map(doc=><li key={doc.href}><a href={doc.href}>{doc.title}</a></li>)}</ul></> : null}
         {project.videos?.length ? <><h3>Demonstrations</h3>{project.videos.map(video=><figure key={video.src}><video src={video.src} controls preload="metadata">{video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" />}</video><figcaption>{video.title}</figcaption></figure>)}</> : null}
       </article>
-      <aside className="case-aside"><ProjectPicture image={project.coverImage} /><div className="panel"><p className="eyebrow">Project evidence</p><p>Status: <strong>{project.implementationStatus ?? project.status}</strong><br />Evidence: <strong>{project.evidenceLevel}</strong></p><Tags items={project.technologies} /></div></aside>
-    </div>;
+      <aside className="case-aside"><div className="panel"><p className="eyebrow">Project evidence</p><p>Status: <strong>{project.implementationStatus ?? project.status}</strong><br />Evidence: <strong>{project.evidenceLevel}</strong></p><Tags items={project.technologies} /></div></aside>
+    </div>
+  </>;
 }
