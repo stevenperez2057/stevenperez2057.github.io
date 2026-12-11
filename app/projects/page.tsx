@@ -7,7 +7,7 @@ export const metadata = pageMetadata('Engineering Projects', 'Browse reference p
 
 export default function ProjectsPage() {
   return <>
-    <PageIntro label="Portfolio" title="Engineering Projects" description="Twelve practical reference projects with source attribution, technical scope and validation plans." />
+    <PageIntro label="Portfolio" title="Engineering Projects" description="Browse engineering case studies with technical galleries, source attribution, and documented implementation status." />
     <section className="section wrap" aria-label="Browse engineering projects"><ProjectFilters projects={projects} /></section>
   </>;
 }
