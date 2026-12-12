@@ -1,5 +1,6 @@
 export const site = {
   name: 'Steven Perez',
+  avatar: 'https://github.com/stevenperez2057.png',
   role: 'Embedded Systems & Firmware Engineer',
   email: 'stevenperez2057@gmail.com',
   github: 'https://github.com/stevenperez2057',

@@ -1,13 +1,7 @@
 import Image from 'next/image';
+import { site } from '../src/site';
 
-export function EngineerPresenter({ src }: { src: string }) {
-  return <div className="hero-engineer">
-    <Image
-      src={src}
-      alt="Embedded systems engineer gesturing toward the presentation"
-      fill
-      sizes="(max-width: 767px) 18vw, (max-width: 1500px) 11vw, 150px"
-      preload
-    />
-  </div>;
+export function EngineerPresenter() {
+  return <Image className="profile-avatar hero-engineer" src={site.avatar}
+    alt={site.name} width={120} height={120} preload />;
 }
