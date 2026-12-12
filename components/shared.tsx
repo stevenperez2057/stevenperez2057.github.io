@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Cpu } from 'lucide-react';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { site, steps } from '../src/site.ts';
 import { Navigation, SectionLink } from './navigation';
@@ -14,7 +14,10 @@ export function ButtonLink({ href, children, secondary = false }: {href:string; 
 }
 
 function Brand() {
-  return <SectionLink className="brand" section="home" aria-label="Steven Perez home"><span className="brand-mark"><Cpu aria-hidden /></span>{site.name}</SectionLink>;
+  return <SectionLink className="brand" section="home" aria-label="Steven Perez home">
+    <Image className="profile-avatar" src={site.avatar} alt="" width={36} height={36} />
+    {site.name}
+  </SectionLink>;
 }
 
 export function Header() {
