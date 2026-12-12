@@ -68,4 +68,4 @@ The 12 frames use repository media, renders from licensed CAD, or previews of ac
 
 ## Projects without reusable photographs
 
-The parking-assistance system and LED sequencer have repository images with unconfirmed reuse rights. The 18650 charger has design files but no suitable repository image. Their case studies use labeled technical diagrams and link to the original images or CAD. Legacy concept case studies use labeled mockups and diagrams.
+The parking-assistance system and LED sequencer have repository images with unconfirmed reuse rights. The 18650 charger has design files but no suitable repository image. Their case studies link to the original images or CAD and use separately licensed reference photographs of the controller, a related LED chaser, and a TP4056 module. See README.md for photo credits and licenses. Legacy concept case studies use labeled mockups and diagrams.

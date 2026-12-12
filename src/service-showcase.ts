@@ -35,9 +35,10 @@ export const defaultFrameDuration = 4000;
 
 export function createServiceShowcase(projects: Project[], assetExists: (path: string) => boolean) {
   return services.map(service => {
-    const frames: (ShowcaseFrame & { order: number })[] = projects.filter(project => project.enabled !== false && project.serviceId === service.slug)
+    const frames: (ShowcaseFrame & { order: number })[] = projects.filter(project => project.enabled !== false)
       .flatMap(project => (project.presentationFrames ?? []).flatMap(slide => {
-        if (slide.homepageOrder === undefined || !assetExists(slide.image.src)) return [];
+        const serviceId = slide.homepageServiceId ?? project.serviceId;
+        if (serviceId !== service.slug || slide.homepageOrder === undefined || !assetExists(slide.image.src)) return [];
         return [{
           order: slide.homepageOrder,
           id: service.slug + ':' + project.slug + ':' + slide.id,
@@ -45,7 +46,7 @@ export function createServiceShowcase(projects: Project[], assetExists: (path: s
           projectId: project.slug,
           title: slide.title ?? project.title,
           description: slide.description ?? project.summary,
-          technologies: project.technologies,
+          technologies: slide.technologies ?? project.technologies,
           layout: 'single' as const,
           images: [slide.image],
           durationMs: slide.durationMs && slide.durationMs > 0 ? slide.durationMs : defaultFrameDuration,

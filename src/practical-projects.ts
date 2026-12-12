@@ -13,6 +13,10 @@ type Artifact = {
   license?: string;
   converted?: boolean;
   homepageOrder?: number;
+  homepageTitle?: string;
+  homepageServiceId?: (typeof services)[number]['slug'];
+  homepageDescription?: string;
+  homepageTechnologies?: string[];
   fit?: ProjectImage['fit'];
   position?: string;
 };
@@ -46,6 +50,12 @@ type Entry = {
   mediaLicense?: boolean;
 };
 
+const megaPhoto = 'https://commons.wikimedia.org/wiki/File:Arduino_MEGA_2560_R3,_front_side.jpg';
+
+const ledChaserPhotos = 'https://www.pcbway.com/project/shareproject/Led_chaser_using_a_555_and_4017B_ICs_2519020e.html';
+const chargerModulePhoto = 'https://commons.wikimedia.org/wiki/File:TP4056_board_P1089956.jpg';
+const chargerDetailPhoto = 'https://commons.wikimedia.org/wiki/File:TP4056_board_P1089957.jpg';
+
 const entries: Entry[] = [
   {
     slug: "ultrasonic-parking-assistance-system",
@@ -70,8 +80,9 @@ const entries: Entry[] = [
     upstream: "MadeInSlo/Arduino-parking-sensor",
     license: "No license found",
     sourceFiles: ["parking_sensor.ino","docs/parking_sensor.jpg","docs/wokwi_Parking_Sensor.jpg"],
-    documents: [["Hardware wiring","blob/main/docs/parking_sensor.jpg"],["Wokwi wiring image","blob/main/docs/wokwi_Parking_Sensor.jpg"],["Wokwi simulation","https://wokwi.com/projects/456400726744999937"]],
+    documents: [["Arduino Mega 2560 photo by Dsimic", megaPhoto], ["Photo license (CC BY-SA 4.0)", "https://creativecommons.org/licenses/by-sa/4.0/"], ["Hardware wiring","blob/main/docs/parking_sensor.jpg"],["Wokwi wiring image","blob/main/docs/wokwi_Parking_Sensor.jpg"],["Wokwi simulation","https://wokwi.com/projects/456400726744999937"]],
     artifacts: [
+      { file: "mega-2560.jpg", caption: "Arduino Mega 2560 R3, the controller family used by the parking sensor firmware", category: "Component photograph", credit: "Dsimic", classification: "Reference material", origin: megaPhoto, license: "CC BY-SA 4.0" },
       { file: "diagram-1.webp", caption: "Illustrative diagram of the four front and rear sensing positions", classification: "Illustrative technical imagery" },
       {file: "diagram-2.webp", caption: "Illustrated echo, warning and display signal flow", classification: "Illustrative technical imagery"},
     ],
@@ -103,17 +114,17 @@ const entries: Entry[] = [
     documents: [["Project report","blob/main/documentation/Smart_Plant_Watering_System_Project_Report.pdf"],["Working prototype video","https://youtu.be/hlxEzXLN6nc"],["Materials video","https://www.youtube.com/watch?v=7V_f8IIMPcI"]],
     mediaLicense: true,
     artifacts: [
-      { file: "prototype.webp", caption: "Assembled watering prototype", fit: "cover", position: "40% center", category: "Prototype photograph", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/completed_prototype.jpg", homepageOrder: 2, license: "MIT", converted: true },
+      { file: "prototype.webp", caption: "Assembled watering prototype", fit: "cover", position: "40% center", category: "Prototype photograph", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/completed_prototype.jpg", license: "MIT", converted: true },
       { file: "wiring-schematic.jpg", caption: "Prototype wiring diagram", category: "Wiring diagram", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/system_schematic.jpg", license: "MIT" },
       { file: "lcd.webp", caption: "LCD reporting moisture and pump status", category: "Interface photograph", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/lcd_display.jpg", license: "MIT", converted: true },
       { file: "materials.webp", caption: "Prototype components on the workbench", category: "Component photograph", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/materials_and_components.jpg", license: "MIT", converted: true },
-      { file: "setup.webp", caption: "Watering prototype with its reservoir and pump", fit: "cover", category: "Prototype photograph", credit: "Emeka Chijioke", classification: "Reference material", origin: "images/system_setup.jpg", homepageOrder: 1, license: "MIT", converted: true },
+      { file: "setup.webp", caption: "Arduino watering setup with a soil probe, reservoir, and pump", category: "Prototype photograph", credit: "Emeka Chijioke", classification: "Reference material", originRepository: "NextGen-Engineers/arduino-smart-plant-watering-system-integration", origin: "images/system_setup.jpg", homepageOrder: 1, license: "MIT", converted: true },
     ],
   },
   {
     slug: "stm32-custom-bootloader",
     displayOrder: 12,
-    coverFile: "source-1.webp",
+    coverFile: "vscode-bootloader.webp",
     path: "firmware/stm32-bootloader",
     repository: "stm32-bootloader_cmakefirmware",
     branch: "master",
@@ -139,13 +150,15 @@ const entries: Entry[] = [
     artifacts: [
       { file: "bootloader-sequence.png", caption: "Bootloader startup and application update sequence", category: "Firmware flowchart", credit: "Akos Pasztor", classification: "Reference material", origin: "docs/img/bootloader-sequence.png", license: "Apache-2.0" },
       { file: "flash-layout.png", caption: "Flash partitioning and application address space", category: "Firmware memory map", credit: "Akos Pasztor", classification: "Reference material", origin: "docs/img/flash-layout.png", license: "Apache-2.0" },
-      { file: "source-1.webp", caption: "Boot command dispatch in main.c", homepageOrder: 3, category: "Firmware source excerpt", credit: "Akos Pasztor", origin: "bootloader/source/main.c", license: "Apache-2.0" },
+      { file: "vscode-bootloader.webp", caption: "VS Code showing STM32 bootloader command handling in main.c and the source tree", homepageOrder: 3, category: "Firmware IDE screenshot", credit: "Akos Pasztor", classification: "Reference material", originRepository: "akospasztor/stm32-bootloader", origin: "bootloader/source/main.c", license: "Apache-2.0 (source shown)" },
+      { file: "source-1.webp", caption: "Boot command dispatch in main.c", category: "Firmware source excerpt", credit: "Akos Pasztor", origin: "bootloader/source/main.c", license: "Apache-2.0" },
       { file: "source-2.webp", caption: "Reset flag handling in main.c", category: "Firmware source excerpt", credit: "Akos Pasztor", origin: "bootloader/source/main.c", license: "Apache-2.0" },
     ],
   },
   {
     slug: "rtos-based-battery-management-firmware",
     displayOrder: 22,
+    coverFile: "vscode-bms-configure.webp",
     path: "firmware/bms",
     repository: "BMS-firmware-cmake",
     branch: "main",
@@ -169,7 +182,18 @@ const entries: Entry[] = [
     documents: [["Firmware documentation","https://libre.solar/bms-firmware/"],["State-of-charge tests","blob/main/tests/bms/src/soc.c"]],
     mediaLicense: true,
     artifacts: [
-      {file: "source-1.webp", caption: "Monitor polling and state machine in main.c", homepageOrder: 4, category: "Firmware source excerpt", origin: "app/src/main.c", license: "Apache-2.0", credit: "Libre Solar Project Contributors"},
+      { file: "source-1.webp", caption: "Monitor polling and state machine in main.c", category: "Firmware source excerpt", origin: "app/src/main.c", license: "Apache-2.0", credit: "Libre Solar Project Contributors" },
+      {
+        file: "vscode-bms-configure.webp",
+        caption: "VS Code showing Libre Solar’s Zephyr polling loop in main.c and a CMake configuration error caused by a missing Zephyr package",
+        category: "Firmware IDE screenshot",
+        credit: "Libre Solar Project Contributors",
+        classification: "Reference material",
+        originRepository: "LibreSolar/bms-firmware", origin: "app/src/main.c",
+        license: "Apache-2.0 (source shown)",
+        homepageOrder: 4,
+        homepageDescription: "Libre Solar’s Zephyr C source polls the battery monitor, updates state of charge, and evaluates the protection state machine.",
+      },
       {file: "source-2.webp", caption: "Monitor initialization in main.c", category: "Firmware source excerpt", origin: "app/src/main.c", license: "Apache-2.0", credit: "Libre Solar Project Contributors"},
     ],
   },
@@ -195,10 +219,23 @@ const entries: Entry[] = [
     author: "B. Praneeth Reddy, G. Rohit Reddy and C. Vivek",
     license: "No license found",
     sourceFiles: ["Single-Layer-LED-Chaser/","Single-Layer-LED-Chaser/Outputs/Reports/LED_Chaser_Schematic.pdf"],
-    documents: [["LED chaser schematic","blob/main/Single-Layer-LED-Chaser/Outputs/Reports/LED_Chaser_Schematic.pdf"],["LED chaser layout","blob/main/Single-Layer-LED-Chaser/Outputs/Reports/LED_Chaser_PCB.pdf"],["LED chaser isometric render","blob/main/Single-Layer-LED-Chaser/assets/images/pcb_3d_iso.png"],["LED chaser top render","blob/main/Single-Layer-LED-Chaser/assets/images/pcb_3d_top.png"],["Related smart-home controller PCB render","blob/main/Smart-Home-Control-PCB/assets/images/pcb_3d_iso_top.png"]],
+    documents: [
+      ["Reference LED chaser photographs by Wandy Amaury", ledChaserPhotos],
+      ["Photo license (CC BY-SA 3.0)", "https://creativecommons.org/licenses/by-sa/3.0/"],
+      ["LED chaser schematic","blob/main/Single-Layer-LED-Chaser/Outputs/Reports/LED_Chaser_Schematic.pdf"],["LED chaser layout","blob/main/Single-Layer-LED-Chaser/Outputs/Reports/LED_Chaser_PCB.pdf"],["LED chaser isometric render","blob/main/Single-Layer-LED-Chaser/assets/images/pcb_3d_iso.png"],["LED chaser top render","blob/main/Single-Layer-LED-Chaser/assets/images/pcb_3d_top.png"],["Related smart-home controller PCB render","blob/main/Smart-Home-Control-PCB/assets/images/pcb_3d_iso_top.png"]],
     artifacts: [
-      {file: "diagram-1.webp", caption: "Illustrated 555 timer and decade-counter signal path", classification: "Illustrative technical imagery"},
-      {file: "diagram-2.webp", caption: "Illustrated board design and verification workflow", classification: "Illustrative technical imagery"},
+      {
+        file: "led-chaser-active.jpg",
+        caption: "Wandy Amaury’s circular 555 and 4017B LED chaser running with a blue LED lit, shown as a circuit reference",
+        category: "Hardware photograph", classification: "Reference material",
+        credit: "Wandy Amaury", origin: ledChaserPhotos, license: "CC BY-SA 3.0",
+      },
+      {
+        file: "led-chaser-components.jpg",
+        caption: "Component side of the circular reference board with the timer, counter and blue speed adjustment trimmer",
+        category: "Hardware photograph", classification: "Reference material",
+        credit: "Wandy Amaury", origin: ledChaserPhotos, license: "CC BY-SA 3.0",
+      },
     ],
   },
   {
@@ -282,7 +319,7 @@ const entries: Entry[] = [
     title: "Real-Time IoT Sensor Platform",
     summary: "Stream temperature and humidity from an ESP32 to a Grafana dashboard.",
     objective: "Collect periodic environmental telemetry and retain it for live and historical visualization.",
-    technologies: ["ESP-IDF","MQTT","Mosquitto","Python","InfluxDB","Grafana"],
+    technologies: ["ESP32-S3","DHT22","ESP-IDF","MQTT","Mosquitto","Python","InfluxDB","Grafana"],
     components: ["ESP32-S3 DevKitC-1","DHT22","Wi-Fi","Docker host"],
     features: ["Periodic sampling","Topic-based telemetry","Live and historical charts"],
     architecture: ["DHT22","ESP32 MQTT publisher","Python bridge and InfluxDB","Grafana"],
@@ -298,9 +335,9 @@ const entries: Entry[] = [
     documents: [["Setup guide","blob/main/docs/SETUP_GUIDE.md"],["Data flow","blob/main/docs/architecture.md"]],
     mediaLicense: true,
     artifacts: [
-      { file: "grafana_dashboard.png", caption: "Grafana temperature and humidity dashboard", category: "Dashboard screenshot", credit: "Mahmoud Esameldin Osman", classification: "Reference material", origin: "images/grafana_dashboard.png", homepageOrder: 8, license: "MIT" },
+      { file: "grafana_dashboard.png", caption: "Grafana temperature and humidity dashboard", category: "Dashboard screenshot", credit: "Mahmoud Esameldin Osman", classification: "Reference material", origin: "images/grafana_dashboard.png", license: "MIT" },
       { file: "grafana-dashboard2.png", caption: "Alternate Grafana telemetry panel", category: "Dashboard screenshot", credit: "Mahmoud Esameldin Osman", classification: "Reference material", origin: "images/grafana_dashboard2.png", license: "MIT" },
-      { file: "sensor-node.webp", caption: "ESP32 sensor node", category: "Prototype photograph", credit: "Mahmoud Esameldin Osman", classification: "Reference material", origin: "images/sensor_node.jpg", license: "MIT", converted: true },
+      { file: "sensor-node.webp", caption: "ESP32-S3 prototype with a DHT22 sensor for MQTT temperature and humidity telemetry", category: "Prototype photograph", credit: "Mahmoud Esameldin Osman", classification: "Reference material", origin: "images/sensor_node.jpg", homepageOrder: 8, homepageTitle: "ESP32-S3 IoT Sensor Node", license: "MIT", converted: true },
     ],
   },
   {
@@ -400,7 +437,7 @@ const entries: Entry[] = [
     documents: [["Schematic screenshot","blob/main/Images/Schematics%20Diagram.png"],["LM2596 datasheet","blob/main/DATASHEETS/lm2596.pdf"]],
     mediaLicense: true,
     artifacts: [
-      { file: "pcb-3d.png", caption: "3D render of the LM2596 board", category: "PCB render", credit: "Alwin Babu", classification: "Reference material", origin: "Images/PCB_3D.png", homepageOrder: 11, license: "MIT" },
+      { file: "pcb-3d.png", caption: "3D render of the LM2596 board", category: "PCB render", credit: "Alwin Babu", classification: "Reference material", origin: "Images/PCB_3D.png", license: "MIT" },
       { file: "schematics-diagram.png", caption: "LM2596 schematic and switching path", category: "Schematic", credit: "Alwin Babu", classification: "Reference material", origin: "Images/Schematics Diagram.png", license: "MIT" },
       { file: "pcb-layout.png", caption: "KiCad routing view", category: "PCB layout", credit: "Alwin Babu", classification: "Reference material", origin: "Images/PCB Layout.png", license: "MIT" },
       { file: "pcb_top.png", caption: "Top view of the buck converter PCB", category: "PCB render", credit: "Alwin Babu", classification: "Reference material", origin: "Images/PCB_top.png", license: "MIT" },
@@ -429,10 +466,26 @@ const entries: Entry[] = [
     upstream: "kelvinzigah/18650-Cell-Charger",
     license: "No license found",
     sourceFiles: ["18650_charger_v1.kicad_sch","18650_charger_v1.kicad_pcb","production/"],
-    documents: [["KiCad schematic","blob/master/18650_charger_v1.kicad_sch"],["KiCad layout","blob/master/18650_charger_v1.kicad_pcb"]],
+    documents: [
+      ["KiCad schematic","blob/master/18650_charger_v1.kicad_sch"],
+      ["KiCad layout","blob/master/18650_charger_v1.kicad_pcb"],
+      ["TP4056 reference module by -stk (cropped WebP)", chargerModulePhoto],
+      ["TP4056 component detail by -stk (cropped WebP)", chargerDetailPhoto],
+      ["Photo license (CC BY-SA 4.0)", "https://creativecommons.org/licenses/by-sa/4.0/"],
+    ],
     artifacts: [
-      {file: "diagram-1.webp", caption: "Illustrated charging and protection path", classification: "Illustrative technical imagery"},
-      {file: "diagram-2.webp", caption: "Illustrated charger and protection functions", classification: "Illustrative technical imagery"},
+      {
+        file: "tp4056-module.webp",
+        caption: "Micro-USB TP4056 reference module with a DW01A protection IC and 8205A dual MOSFET",
+        category: "Hardware photograph", classification: "Reference material",
+        credit: "-stk", origin: chargerModulePhoto, license: "CC BY-SA 4.0",
+      },
+      {
+        file: "tp4056-components.webp",
+        caption: "Oblique view of the reference module showing the charging IC, protection components and battery terminals",
+        category: "Hardware photograph", classification: "Reference material",
+        credit: "-stk", origin: chargerDetailPhoto, license: "CC BY-SA 4.0",
+      },
     ],
   },
   {
@@ -644,20 +697,47 @@ const entries: Entry[] = [
     status: "Documented upstream hardware",
     author: "Sugarman Studios / CircuitSetup / John deGlavina",
     upstream: "CircuitSetup/Split-Single-Phase-Energy-Meter",
-    license: "MIT",
+    license: "MIT software; CERN OHL v1.2 hardware; CC BY 4.0 documentation",
     sourceFiles: ["Hardware/Single-Phase-Energy-Meter_v1.4-rev1.sch","Hardware/Single-Phase-Energy-Meter_v1.4-rev1.brd","Software/examples/"],
-    documents: [["EmonESP system screen in the upstream documentation", "https://github.com/openenergymonitor/EmonESP/blob/master/docs/system.png"]],
-    mediaLicense: true,
+    documents: [
+      ["EmonESP system screen in the upstream documentation", "https://github.com/openenergymonitor/EmonESP/blob/master/docs/system.png"],
+      ["Upstream documentation license notice", "https://github.com/CircuitSetup/Split-Single-Phase-Energy-Meter#licenses"],
+      ["CC BY 4.0 documentation license", "https://creativecommons.org/licenses/by/4.0/"],
+      ["MIT software license notice", "/images/projects/iot/split-phase-energy-meter/LICENSE.txt"],
+    ],
     artifacts: [
       { file: "energy-meter-v1.4.webp", caption: "Energy meter v1.4", category: "Hardware photograph", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_v1.4.jpg", license: "MIT", converted: true },
-      { file: "energy-meter1.webp", caption: "Assembled CircuitSetup split-phase energy meter", fit: "cover", category: "Hardware photograph", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter1.jpg", license: "MIT", converted: true },
+      {
+        file: "energy-meter1.webp",
+        caption: "Assembled CircuitSetup split-phase energy meter",
+        category: "Hardware photograph",
+        credit: "Sugarman Studios / CircuitSetup / John deGlavina",
+        classification: "Reference material",
+        origin: "Hardware/energy_meter1.jpg",
+        license: "CC BY 4.0",
+        converted: true,
+      },
       { file: "energy-meter-pcb-v1.3.png", caption: "Energy meter pcb v1.3", category: "PCB view", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_pcb_v1.3.png", license: "MIT" },
       { file: "energy-meter-pcb-v1.3-back.png", caption: "Energy meter pcb v1.3 back", category: "PCB view", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_pcb_v1.3_back.PNG", license: "MIT" },
       { file: "energy-meter-pcb-v1.4.png", caption: "Energy meter pcb v1.4", category: "PCB view", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_pcb_v1.4.png", license: "MIT" },
       { file: "energy-meter-pcb-v1.4-back.png", caption: "Energy meter pcb v1.4 back", category: "PCB view", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_pcb_v1.4_back.PNG", license: "MIT" },
       { file: "energy-meter-schematic.png", caption: "Energy meter schematic", category: "Schematic", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_schematic.png", license: "MIT" },
       { file: "energy-meter-schematic-v1.4.png", caption: "Energy meter schematic v1.4", category: "Schematic", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_schematic_v1.4.png", license: "MIT" },
-      { file: "energy-meter-solar.webp", caption: "Energy meter solar", category: "Hardware photograph", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_solar.jpg", license: "MIT", converted: true },
+      {
+        file: "energy-meter-solar.webp",
+        caption: "CircuitSetup metering boards connected to the ESP32 solar adapter",
+        category: "Hardware photograph",
+        credit: "Sugarman Studios / CircuitSetup / John deGlavina",
+        classification: "Reference material",
+        originRepository: "CircuitSetup/Split-Single-Phase-Energy-Meter", origin: "Hardware/energy_meter_solar.jpg",
+        license: "CC BY 4.0",
+        converted: true,
+        homepageOrder: 2,
+        homepageServiceId: "embedded-systems",
+        homepageTitle: "Smart Energy Monitoring System",
+        homepageDescription: "Embedded energy measurement system for electrical monitoring and connected data acquisition.",
+        homepageTechnologies: ["ESP32", "Energy Metering", "PCB", "Embedded C/C++", "Wi-Fi"],
+      },
       { file: "energy-meter-solar-box.png", caption: "Energy meter solar box", category: "Enclosure CAD", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_solar_box.PNG", license: "MIT" },
       { file: "energy-meter-solar-box.webp", caption: "Energy meter solar box", category: "Hardware photograph", credit: "Sugarman Studios / CircuitSetup / John deGlavina", classification: "Reference material", origin: "Hardware/energy_meter_solar_box.jpg", license: "MIT", converted: true },
     ],
@@ -689,7 +769,7 @@ const entries: Entry[] = [
     documents: [["Test report","https://github.com/stevenperez2057/BMSmethod2_kicad/blob/main/testing/v0.3/README.md"],["Documentation and gallery license","https://creativecommons.org/licenses/by-sa/4.0/"]],
     mediaLicense: true,
     artifacts: [
-      { file: "bms-c1.webp", caption: "Libre Solar BMS C1 assembled board", category: "Prototype photograph", credit: "Libre Solar contributors", classification: "Reference material", origin: "build/bms-c1.jpg", license: "CC BY-SA 4.0", converted: true },
+      { file: "bms-c1.webp", caption: "Assembled battery management board with BQ76952 cell monitoring and high-side MOSFETs", category: "Prototype photograph", credit: "Libre Solar contributors", classification: "Reference material", originRepository: "LibreSolar/bms-c1", origin: "build/bms-c1.jpg", homepageOrder: 12, license: "CC BY-SA 4.0", converted: true },
       { file: "flir0846.jpg", caption: "Thermal-camera image from the v0.3 load test", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/FLIR0846.jpg", license: "CC BY-SA 4.0" },
       { file: "balancing.png", caption: "Cell balancing captured in the v0.3 tests", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/balancing.png", license: "CC BY-SA 4.0" },
       { file: "overcurrent-charge-20230406.png", caption: "overcurrent charge", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/overcurrent-charge_20230406.png", license: "CC BY-SA 4.0" },
@@ -699,7 +779,7 @@ const entries: Entry[] = [
       { file: "performance-test-temperatures.png", caption: "Recorded v0.3 load profile and component temperatures", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/performance-test_temperatures.png", license: "CC BY-SA 4.0" },
       { file: "pre-discharge-1200uf.png", caption: "pre discharge_1200uf", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/pre-discharge_1200uf.png", license: "CC BY-SA 4.0" },
       { file: "pre-discharge-open.png", caption: "pre discharge_open", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/pre-discharge_open.png", license: "CC BY-SA 4.0" },
-      { file: "test-setup-bms.jpg", caption: "Libre Solar BMS C1 wired to the original v0.3 bench test setup", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/test-setup-bms.jpg", homepageOrder: 12, license: "CC BY-SA 4.0" },
+      { file: "test-setup-bms.jpg", caption: "Libre Solar BMS C1 wired to the original v0.3 bench test setup", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", originRepository: "LibreSolar/bms-c1", origin: "testing/v0.3/test-setup-bms.jpg", license: "CC BY-SA 4.0", homepageOrder: 11, homepageTitle: "Libre Solar BMS C1 Bench Setup" },
       { file: "test-setup-power-supply.jpg", caption: "Power supplies and load used in the test setup", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/test-setup-power-supply.jpg", license: "CC BY-SA 4.0" },
       { file: "undervoltage-20230329.png", caption: "undervoltage", category: "Documented upstream test", credit: "Libre Solar contributors", classification: "Reference material", origin: "testing/v0.3/undervoltage_20230329.png", license: "CC BY-SA 4.0" },
       { file: "bms-c1-overview.svg", caption: "C1 connection and component overview", category: "Technical diagram", credit: "Libre Solar contributors", classification: "Reference material", origin: "manual/images/bms-c1_overview.svg", license: "CC BY-SA 4.0" },
@@ -832,17 +912,22 @@ export const practicalProjects: Project[] = entries.map((entry, order) => {
   const root = '/images/projects/' + entry.path + '/';
   const presentationFrames: NonNullable<Project['presentationFrames']> = entry.artifacts.map(artifact => {
     const { file, caption, credit, classification, category, origin, license, homepageOrder, converted } = artifact;
-    const repositoryName = 'stevenperez2057/' + (artifact.originRepository ?? entry.repository);
+    const repositoryName = artifact.originRepository?.includes('/')
+      ? artifact.originRepository
+      : 'stevenperez2057/' + (artifact.originRepository ?? entry.repository);
     const revision = artifact.originBranch ?? entry.branch;
     const sourcePath = origin?.split('/').map(encodeURIComponent).join('/');
-    const sourceUrl = sourcePath ? 'https://github.com/' + repositoryName + '/blob/' + revision + '/' + sourcePath : undefined;
+    const sourceUrl = origin?.startsWith('https://') ? origin : sourcePath ? 'https://github.com/' + repositoryName + '/blob/' + revision + '/' + sourcePath : undefined;
     const fullResolution = converted && sourcePath
       ? 'https://raw.githubusercontent.com/' + repositoryName + '/' + revision + '/' + sourcePath
       : undefined;
     return {
       id: file.replace(/\.[^.]+$/, ''),
       homepageOrder,
-      description: caption + '.',
+      homepageServiceId: artifact.homepageServiceId,
+      title: artifact.homepageTitle,
+      description: artifact.homepageDescription ?? caption + '.',
+      technologies: artifact.homepageTechnologies,
       layout: 'single',
       image: {
         src: root + file,
