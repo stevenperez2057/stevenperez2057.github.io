@@ -37,7 +37,17 @@ export interface Project {
   modifications?: string[];
   components?: string[];
   features?: string[];
-  presentationFrames?: { id: string; title?: string; description?: string; image: ProjectImage; durationMs?: number; layout?: 'single' | 'split-wide'; homepageOrder?: number }[];
+  presentationFrames?: {
+    id: string;
+    title?: string;
+    description?: string;
+    image: ProjectImage;
+    durationMs?: number;
+    layout?: 'single' | 'split-wide';
+    homepageOrder?: number;
+    homepageServiceId?: string;
+    technologies?: string[];
+  }[];
   slug: string;
   title: string;
   category: string;
@@ -71,19 +81,19 @@ export interface Project {
 }
 
 type Concept = Omit<Project, 'status' | 'featured' | 'coverImage' | 'results' | 'gallery' | 'evidenceLevel'>;
-function concept(input: Concept, image: string, caption: string): Project {
+function concept(input: Concept, image: string | ProjectImage, caption = input.title): Project {
   return {
     ...input,
     status: 'Concept',
     evidenceLevel: 'Illustrative concept',
     featured: true,
-    coverImage: {
+    coverImage: typeof image === 'string' ? {
       src: '/images/projects/' + input.slug + '/' + image,
       alt: caption,
       caption,
       classification: 'Illustrative technical imagery',
       fit: 'contain',
-    },
+    } : image,
     results: 'This entry describes a proposed system. Implementation and validation results have yet to be supplied.',
     gallery: [],
   };
@@ -121,7 +131,21 @@ export const conceptProjects = [
     deliverables:['I/O map','State transition table','Firmware build and bench test plan'],
     architecture:['Field inputs','Input conditioning','Microcontroller','Output drivers'],
     relatedProjects:['pcb-electronics-development','industrial-automation-system'],
-  }, 'firmware-editor.png', 'Illustrative embedded C scaffold for the proposed controller'),
+    documents:[
+      {title:'STM32 bootloader source for the startup reference', href:'https://github.com/akospasztor/stm32-bootloader/blob/master/bootloader/source/main.c'},
+      {title:'Apache 2.0 license for the reference source', href:'/images/projects/firmware/stm32-bootloader/LICENSE.txt'},
+    ],
+  }, {
+    src:'/images/projects/firmware/stm32-bootloader/vscode-bootloader.webp',
+    alt:'Akos Pasztor’s STM32 bootloader command dispatch code',
+    caption:'Upstream STM32 bootloader command dispatch, included as a startup design reference',
+    category:'Firmware IDE screenshot',
+    classification:'Reference material',
+    credit:'Akos Pasztor',
+    license:'Apache-2.0',
+    sourceUrl:'https://github.com/akospasztor/stm32-bootloader/blob/master/bootloader/source/main.c',
+    fit:'contain',
+  }),
   concept({
     slug:'pcb-electronics-development', title:'PCB & Electronics Development', category:'PCB & Electronics',
     summary:'Plan a custom board that consolidates prototype wiring into documented interfaces.',
